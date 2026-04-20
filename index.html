@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Payment</title>
+    <style>
+        body {
+            background-color: #0a0a12;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .payment-box {
+            background: #16213e;
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #ffd700;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        h2 { margin-bottom: 10px; }
+        p { color: #cbd0d8; margin-bottom: 30px; }
+
+        #payBtn {
+            background: linear-gradient(45deg, #ffd700, #ffa500);
+            color: #0a0a12;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: lowercase;
+        }
+
+        #payBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #ffd700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="payment-box">
+        <h2>Finalize Your Bid</h2>
+        <p id="details">Processing bid for Block...</p>
+        
+        <button id="payBtn" onclick="processPayment()">bazoinkadoink</button>
+    </div>
+
+    <script>
+        // Get the amount and block ID from the URL
+        const params = new URLSearchParams(window.location.search);
+        const amount = params.get('amount');
+        const block = params.get('block');
+
+        if(amount && block) {
+            document.getElementById('details').innerText = `Bid of $${amount} for Block #${block}`;
+        }
+
+        function processPayment() {
+            alert("Payment processed! Your name is now being etched into history.");
+            // After "payment", go back to the main wall
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
